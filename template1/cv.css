@@ -1,0 +1,237 @@
+:root {
+    --achtergrond: #111827;
+    --titel: #E5E7EB;
+    --accent: #9CA3AF;
+    --kleineText: #64748B;
+}
+
+body {
+    background-color: #020617;
+    overflow-x: hidden;
+    font-size: 18px;
+    color: #CBD5F5;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+p {
+    color: #64748B;
+}
+
+/* Navigatie gefixt */
+nav {
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--achtergrond); /* Solide kleur tegen overlapping */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--licht);
+}
+
+/* Home Sectie gefixt met Flexbox */
+#home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 100px 24px;
+    text-align: left;
+    min-height: 80vh;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+#home h1 {
+    font-size: 64px;
+    margin-bottom: 16px;
+    color: #FFFFFF;
+}
+
+#home .selfie {
+    width: 250px;
+    height: 300px;
+    object-fit: cover;
+    border: white solid 4px;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+    background-color: #1E293B;
+}
+
+#home button {
+    padding: 12px 24px;
+    background-color: var(--licht);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#home button:hover {
+    box-shadow: 0px 4px 15px rgba(34, 211, 238, 0.4);
+    transform: scale(1.02);
+}
+
+/* Overige secties */
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    padding: 24px;
+}
+
+.service-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.service-card {
+    flex: 1;
+    min-width: 300px;
+    background: #1E293B;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cv {
+    width: 300px;
+    border-radius: 16px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.cv:hover {
+    transform: translateY(-5px);
+}
+
+.projectParent {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Zorg dat de container de hoeken afkapt (belangrijk!) */
+.placeHolder1, .placeHolder2, .placeHolder3 {
+    background-color: #1E293B;
+    border-radius: 16px;
+    height: 400px;
+    width: 100%;
+    max-width: 400px;
+    transition: 0.3s ease;
+    overflow: hidden; /* DIT IS DE FIX: zorgt dat de img niet buiten de div komt */
+    position: relative; /* Handig voor als je tekst over de afbeelding wilt */
+}
+
+/* Zorg dat de afbeelding de hele div vult */
+.placeHolder1 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Zorgt dat de afbeelding mooi vult zonder te vervormen */
+    display: block;    /* Haalt de kleine loze ruimte onderaan de img weg */
+}
+
+.placeHolder1:hover, .placeHolder2:hover, .placeHolder3:hover {
+    scale: 1.03;
+    background-color: #303a49;
+}
+
+#naam, #email, #bericht {
+    background-color: transparent;
+    color: var(--accent);
+    border: #8e97be 1px solid;
+}
+#contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centreert alles horizontaal */
+    text-align: center;  /* Zorgt dat tekst ook mooi staat */
+    padding: 60px 24px;
+    max-width: 600px;    /* Zorgt dat het formulier niet te breed wordt */
+    margin: 0 auto;      /* Centreert de hele sectie op de pagina */
+}
+
+#contact h1, #contact p {
+    margin-bottom: 20px;
+}
+
+#contact form {
+    width: 100%;         /* Zorgt dat het formulier de beschikbare breedte benut */
+    text-align: left;    /* Labels staan vaak mooier links uitgelijnd */
+}
+
+#contact label {
+    display: block;      /* Zorgt dat label boven input staat */
+    margin-bottom: 5px;
+    color: var(--titel);
+}
+
+#contact input, #contact textarea {
+    width: 100%;         /* Vult de breedte van de container */
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #1E293B; /* Iets achtergrondder dan body voor contrast */
+    border: 1px solid #334155;
+    color: white;
+    border-radius: 8px;
+    box-sizing: border-box; /* Belangrijk voor breedte */
+}
+
+#contact .knop {
+    width: 100%;         /* Optioneel: knop net zo breed als inputvelden */
+    cursor: pointer;
+    transition: all .5s ease;
+}
+
+#contact .knop:hover {
+    scale: 1.03;
+}
+
+#url {
+position: relative;
+opacity: 0;
+bottom: 99px;
+cursor: default;
+}
+
+/* Media Query voor Mobiel */
+@media screen and (max-width: 880px) {
+    #home {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 50px;
+    }
+    .projectParent {
+        flex-direction: column;
+    }
+}
